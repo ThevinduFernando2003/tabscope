@@ -2,6 +2,10 @@
 
 **See which tabs use the most memory and CPU, then sleep or close them in one click.**
 
+<img src="docs/screenshots/popup.png" width="520" alt="TabScope popup">
+
+*(Screenshot shows sample data.)*
+
 Windows Task Manager only shows "Google Chrome" with dozens of processes. TabScope shows each tab by name: how much memory it uses, how busy it is keeping the CPU, which tabs are duplicates, and which can be put to sleep.
 
 ## Features
@@ -23,13 +27,22 @@ Ordinary Chrome doesn't give extensions per-process memory (`chrome.processes` e
 - An extension only sees the profile it is installed in. Install it in each profile, or press **Shift+Esc** in Chrome for its built-in Task Manager across all profiles and processes.
 
 ## Privacy
-No network access (CSP `connect-src 'none'`), no data collection. The `debugger` permission is used only to read performance counters, and detaches immediately.
+No network access (CSP `connect-src 'none'`) and no data collection. The `debugger` permission is used only to read performance counters (`Performance.getMetrics`, `Runtime.getHeapUsage`) and detaches immediately. No page content is read.
 
-## Install (developer mode)
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose this folder.
+## Install
+**Chrome Web Store:** coming soon.
+
+**From a release** (Chrome, Edge, Brave, Opera, Vivaldi):
+1. Download `tabscope-x.y.z.zip` from the [latest release](https://github.com/ThevinduFernando2003/tabscope/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the unzipped folder, then pin TabScope from the puzzle-piece menu.
+
+**From source:** `git clone https://github.com/ThevinduFernando2003/tabscope.git`, then steps 2–3.
 
 ## Development
 `npm test` · `npm run package` (builds `dist/tabscope-<version>.zip`) · `npm run icons`
 
-MIT License
+## Contributing
+Ideas, bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and issues labelled `good first issue`.
+
+See also [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). Licensed under [MIT](LICENSE).
