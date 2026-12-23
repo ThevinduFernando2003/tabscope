@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabScope</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon32.png" width="22" height="22" alt=""><span>TabScope</span></div>
+    <div class="top-actions">
+      <span id="updated" class="muted small"></span>
+      <button id="btn-refresh" class="btn small primary" type="button" title="Measure again">⟳ Refresh</button>
+      <button id="btn-expand" class="icon-btn" type="button" title="Open in a full tab" aria-label="Open in a full tab">⤢</button>
+    </div>
+  </header>
+
+  <section class="system">
+    <div class="meter">
+      <div class="meter-head"><span>Computer memory</span><b id="sys-mem"></b></div>
+      <div class="bar"><div id="sys-mem-fill"></div></div>
+    </div>
+    <div class="meter">
+      <div class="meter-head"><span>Computer CPU</span><b id="sys-cpu"></b></div>
+      <div class="bar"><div id="sys-cpu-fill"></div></div>
+    </div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <ul id="insights" class="insights"></ul>
+
+  <section class="controls">
+    <input id="q" type="search" placeholder="Search tabs" aria-label="Search tabs">
+    <select id="sort" aria-label="Sort by">
+      <option value="memory">Most memory</option>
+      <option value="cpu">Most CPU</option>
+      <option value="recent">Recently used</option>
+      <option value="title">Title</option>
+    </select>
+    <select id="group" aria-label="Group by">
+      <option value="none">No grouping</option>
+      <option value="site">By website</option>
+      <option value="window">By window</option>
+    </select>
+  </section>
+  <section class="quick">
+    <button id="btn-sleep-all" class="btn small" type="button">💤 Sleep background tabs</button>
+    <button id="btn-dups" class="btn small" type="button">Close duplicates</button>
+    <label class="check small"><input id="hide-sleeping" type="checkbox"> Hide sleeping</label>
+  </section>
+
+  <div id="bulk" class="bulk" hidden>
+    <span id="bulk-count"></span>
+    <button id="bulk-sleep" class="btn small" type="button">💤 Sleep</button>
+    <button id="bulk-close" class="btn small danger" type="button">✕ Close</button>
+    <button id="bulk-clear" class="link small" type="button">Clear</button>
+  </div>
+
+  <div class="list-head small muted">
+    <span></span><span>Tab</span><span class="r">Memory</span><span class="r">CPU</span><span></span>
+  </div>
+  <div id="list" class="list" aria-live="polite"></div>
+
+  <footer class="note small muted">
+    <p><b>About the numbers.</b> <i>Memory</i> is each page's JavaScript and page (DOM) memory, read from Chrome's built-in developer tools. <i>CPU</i> is how busy the tab's main thread was over one second (100% = one full core). Windows Task Manager shows a larger total because it also counts images, graphics (GPU) and Chrome's own processes.</p>
+    <p>While measuring (about 1 second) Chrome shows a “started debugging this browser” bar. That is normal and it closes by itself.</p>
+    <p>For every Chrome process, including the GPU, extensions and other profiles, press <kbd>Shift</kbd>+<kbd>Esc</kbd> in Chrome to open its built-in Task Manager. TabScope sees the tabs of the profile it is installed in.</p>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "TabScope - Tab Memory & CPU Monitor",
+  "short_name": "TabScope",
+  "version": "1.0.0",
+  "description": "See which tabs use the most memory and CPU, then sleep or close them in one click. Nothing leaves your computer.",
+  "minimum_chrome_version": "116",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabScope: tab memory & CPU",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["tabs", "debugger", "system.memory", "system.cpu", "storage", "favicon"],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Open TabScope" }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; img-src 'self'; style-src 'self'"
+  }
+}
