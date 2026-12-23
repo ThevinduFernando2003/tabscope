@@ -33,3 +33,8 @@ Note: while measuring (about 1 second) Chrome shows a "started debugging this br
 - **Privacy policy URL:** https://github.com/ThevinduFernando2003/tabscope/blob/main/PRIVACY.md
 
 Expect a longer review because of the `debugger` permission.
+
+## Images
+- **Screenshot** (1280×800): `docs/store/screenshot-1.png`
+- **Small promo tile** (440×280): `docs/store/promo-tile-440x280.png`
+- **Icon:** `icons/icon128.png`
